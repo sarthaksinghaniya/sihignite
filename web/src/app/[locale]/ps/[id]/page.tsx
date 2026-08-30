@@ -153,14 +153,18 @@ export default async function PsPage({ params }: Props) {
       </Breadcrumb>
 
       {/* Title & Header Section */}
-      <div className="flex flex-wrap items-start justify-between gap-4 py-6 border-b border-border/60">
+      <div className="relative flex flex-wrap items-start justify-between gap-4 overflow-hidden border-b border-border/70 py-6">
+        <div className="pointer-events-none absolute right-0 top-0 hidden h-px w-1/3 bg-gradient-to-l from-ring/50 to-transparent md:block" />
         <div className="max-w-3xl space-y-3">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center rounded-md border border-border/80 bg-muted/60 px-2.5 py-0.5 font-mono text-xs font-bold text-foreground">
+            <span className="inline-flex items-center rounded-md border border-primary/45 bg-primary/10 px-2.5 py-0.5 font-mono text-xs font-bold text-foreground">
               {ps.ps_number}
             </span>
             <DeadlineCountdown ps={ps} />
           </div>
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+            TECHNEEKX // PROBLEM TELEMETRY
+          </p>
           <h1 className="text-heading-32 sm:text-heading-40 text-foreground">
             {ps.title}
           </h1>
@@ -168,8 +172,8 @@ export default async function PsPage({ params }: Props) {
             <span
               className={
                 ps.category === "Software"
-                  ? "inline-flex items-center rounded-full border border-blue-600/30 bg-blue-600/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-blue-700 dark:text-blue-600"
-                  : "inline-flex items-center rounded-full border border-amber-600/30 bg-amber-600/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-amber-700 dark:text-amber-500"
+                  ? "inline-flex items-center rounded-md border border-ring/35 bg-ring/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ring"
+                  : "inline-flex items-center rounded-md border border-amber-400/35 bg-amber-400/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-amber-300"
               }
             >
               {ps.category}
@@ -205,7 +209,7 @@ export default async function PsPage({ params }: Props) {
 
       <div className="grid gap-6 pt-6 lg:grid-cols-[280px_1fr]">
         <div className="space-y-6">
-          <Card className="border-border/80 bg-card">
+          <Card className="border-border/80 bg-card telemetry-border">
             <CardContent className="space-y-4 p-5">
               <h2 className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">
                 {t("detail.metadata")}
@@ -237,7 +241,7 @@ export default async function PsPage({ params }: Props) {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="w-full justify-start gap-2 rounded-lg border-border/80 text-label-12 text-muted-foreground hover:text-foreground"
+                  className="w-full justify-start gap-2 rounded-md border-border/80 text-label-12 text-muted-foreground hover:text-foreground"
                   nativeButton={false}
                   render={
                     <a
@@ -342,7 +346,7 @@ export default async function PsPage({ params }: Props) {
         </div>
       </div>
 
-      <p className="mt-12 flex items-center justify-center gap-2 border-t border-border/60 pt-6 font-mono text-label-12 text-muted-foreground">
+      <p className="mt-12 flex items-center justify-center gap-2 border-t border-border/70 pt-6 font-mono text-label-12 text-muted-foreground">
         <Globe className="size-3.5" />
         {t("detail.footerOrg", {
           org: ps.org,

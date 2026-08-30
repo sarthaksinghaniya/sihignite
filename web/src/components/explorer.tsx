@@ -75,14 +75,14 @@ function CategoryTabs({
       }}
       className="w-full sm:w-auto"
     >
-      <TabsList className="grid w-full grid-cols-3 rounded-xl border border-border/60 bg-muted/40 p-1 sm:w-auto">
-        <TabsTrigger value="all" className="rounded-lg font-medium text-xs px-3 transition-all">
+      <TabsList className="grid w-full grid-cols-3 rounded-md border border-border/70 bg-muted/55 p-1 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)] sm:w-auto">
+        <TabsTrigger value="all" className="rounded-md font-mono text-xs font-semibold px-3 transition-all data-active:border-ring/40">
           {t("tabAll", { count: stats.total })}
         </TabsTrigger>
-        <TabsTrigger value="Software" className="rounded-lg font-medium text-xs px-3 transition-all">
+        <TabsTrigger value="Software" className="rounded-md font-mono text-xs font-semibold px-3 transition-all data-active:border-ring/40">
           {t("tabSoftware", { count: stats.software })}
         </TabsTrigger>
-        <TabsTrigger value="Hardware" className="rounded-lg font-medium text-xs px-3 transition-all">
+        <TabsTrigger value="Hardware" className="rounded-md font-mono text-xs font-semibold px-3 transition-all data-active:border-ring/40">
           {t("tabHardware", { count: stats.hardware })}
         </TabsTrigger>
       </TabsList>
@@ -125,11 +125,11 @@ function FilterControls({
   }, [themeSearch]);
 
   return (
-    <Card className="rounded-xl border border-border/70 bg-card/90 shadow-2xs backdrop-blur-sm">
-      <CardHeader className="p-4 pb-3 border-b border-border/50">
+    <Card className="rounded-md border border-border/75 bg-card/90 shadow-2xs backdrop-blur-sm telemetry-border">
+      <CardHeader className="p-4 pb-3 border-b border-border/60">
         <CardTitle className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-foreground">
           <span className="flex items-center gap-2">
-            <SettingsSliders className="size-4 text-primary" />
+            <SettingsSliders className="size-4 text-ring" />
             {t("filterLabel")}
           </span>
           {activeCount > 0 ? (
@@ -147,7 +147,7 @@ function FilterControls({
               </Button>
             </div>
           ) : (
-            <Badge variant="outline" className="font-mono text-[10px] text-muted-foreground">
+            <Badge variant="outline" className="border-ring/30 bg-ring/8 font-mono text-[10px] text-ring">
               {stats.total} {t("totalBadge")}
             </Badge>
           )}
@@ -165,7 +165,7 @@ function FilterControls({
             value={filters.org || "all"}
             onValueChange={(v) => setFilter("org", v === "all" ? "" : (v ?? ""))}
           >
-            <SelectTrigger id="org-filter" className="w-full h-9 rounded-lg border-border/70 bg-background text-xs">
+            <SelectTrigger id="org-filter" className="w-full h-9 rounded-md border-border/70 bg-background text-xs">
               <SelectValue>
                 {filters.org ? filters.org : t("allOrgs", { count: stats.orgs.length })}
               </SelectValue>
@@ -210,7 +210,7 @@ function FilterControls({
             />
           </div>
 
-          <ScrollArea className="h-44 rounded-lg border border-border/50 bg-background/50 p-1.5">
+          <ScrollArea className="h-44 rounded-md border border-border/60 bg-background/50 p-1.5">
             <div className="space-y-1">
               {filteredThemes.length === 0 ? (
                 <p className="p-2 text-center text-xs text-muted-foreground">{t("noThemes")}</p>
@@ -223,7 +223,7 @@ function FilterControls({
                       onClick={() => toggleTheme(t.name)}
                       className={`flex items-center justify-between gap-2 rounded-md px-2 py-1 text-xs cursor-pointer transition-colors ${
                         checked
-                          ? "bg-primary/10 text-primary font-medium"
+                          ? "border border-ring/30 bg-ring/10 text-ring font-semibold"
                           : "hover:bg-muted/60 text-muted-foreground hover:text-foreground"
                       }`}
                     >
@@ -253,7 +253,7 @@ function FilterControls({
         <Separator className="bg-border/50" />
 
         {/* Has Dataset Switch */}
-        <div className="flex items-center justify-between gap-3 rounded-lg border border-border/50 bg-background/50 p-2.5">
+        <div className="flex items-center justify-between gap-3 rounded-md border border-border/60 bg-background/50 p-2.5">
           <Label htmlFor="dataset-switch" className="flex items-center gap-1.5 text-xs font-medium cursor-pointer">
             <Database className="size-3.5 text-muted-foreground" />
             {t("onlyDataset")}
@@ -274,7 +274,7 @@ function FilterControls({
             {t("sortBy")}
           </Label>
           <Select value={filters.sort || "sno"} onValueChange={(v) => setFilter("sort", v ?? "sno")}>
-            <SelectTrigger className="w-full h-9 rounded-lg border-border/70 bg-background text-xs">
+            <SelectTrigger className="w-full h-9 rounded-md border-border/70 bg-background text-xs">
               <SelectValue>
                 {sortLabel(t, filters.sort || "sno")}
               </SelectValue>
@@ -294,7 +294,7 @@ function FilterControls({
           <Button
             variant="outline"
             size="sm"
-            className="w-full justify-center gap-1.5 rounded-lg border-border/70 text-xs text-muted-foreground hover:text-foreground mt-1"
+            className="w-full justify-center gap-1.5 rounded-md border-border/70 text-xs text-muted-foreground hover:text-foreground mt-1"
             onClick={onReset}
           >
             <RotateCcwIcon className="size-3.5" />
@@ -358,7 +358,7 @@ export function Explorer() {
         </aside>
 
         <div ref={resultsRef} className="min-w-0 flex-1 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 pb-4">
             <CategoryTabs
               value={filters.categories}
               onChange={(v) => setFilter("categories", v)}
@@ -372,7 +372,7 @@ export function Explorer() {
               <Button
                 variant="outline"
                 size="sm"
-                className="relative gap-1.5 lg:hidden rounded-lg border-border/80 text-xs"
+                className="relative gap-1.5 lg:hidden rounded-md border-border/80 text-xs"
                 aria-label={t("filterLabel")}
                 onClick={() => setMobileOpen(true)}
               >
@@ -393,12 +393,12 @@ export function Explorer() {
                   if (v.length > 0) setFilter("view", v[0] as ViewMode);
                 }}
                 aria-label={t("filterLabel")}
-                className="hidden rounded-lg border border-border/80 bg-muted/40 p-0.5 sm:flex"
+                className="hidden rounded-md border border-border/80 bg-muted/40 p-0.5 sm:flex"
               >
-                <ToggleGroupItem value="grid" aria-label={t("viewGrid")} className="rounded-md">
+                <ToggleGroupItem value="grid" aria-label={t("viewGrid")} className="rounded-md data-[state=on]:text-ring">
                   <GridSquare className="size-3.5" />
                 </ToggleGroupItem>
-                <ToggleGroupItem value="list" aria-label={t("viewList")} className="rounded-md">
+                <ToggleGroupItem value="list" aria-label={t("viewList")} className="rounded-md data-[state=on]:text-ring">
                   <ListViewIcon className="size-3.5" />
                 </ToggleGroupItem>
               </ToggleGroup>
@@ -424,7 +424,7 @@ export function Explorer() {
           )}
 
           {pageItems.length === 0 ? (
-            <Empty className="border border-dashed border-border/80 bg-card/40 py-20">
+            <Empty className="rounded-md border border-dashed border-ring/35 bg-card/55 py-20 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)]">
               <EmptyMedia variant="icon">
                 <Inbox className="size-4" />
               </EmptyMedia>
@@ -437,7 +437,7 @@ export function Explorer() {
                 </EmptyDescription>
               </EmptyHeader>
               <EmptyContent>
-                <Button variant="outline" size="sm" className="rounded-lg" onClick={reset}>
+                <Button variant="outline" size="sm" className="rounded-md" onClick={reset}>
                   <Cross className="size-3.5" />
                   {t("clearFilters")}
                 </Button>
@@ -470,7 +470,7 @@ export function Explorer() {
                     <PaginationLink
                       href={`/${locale}${urlFor({ page: filters.page - 1 })}`}
                       aria-label={t("prevPage")}
-                      className="rounded-lg border border-border/80"
+                      className="rounded-md border border-border/80"
                       onClick={(e) => {
                         e.preventDefault();
                         goToPage(filters.page - 1);
@@ -504,7 +504,7 @@ export function Explorer() {
                         <PaginationLink
                           href={`/${locale}${urlFor({ page: p })}`}
                           isActive={p === filters.page}
-                          className="rounded-lg font-mono text-xs"
+                          className="rounded-md font-mono text-xs"
                           onClick={(e) => {
                             e.preventDefault();
                             goToPage(p);
@@ -520,7 +520,7 @@ export function Explorer() {
                     <PaginationLink
                       href={`/${locale}${urlFor({ page: filters.page + 1 })}`}
                       aria-label={t("nextPage")}
-                      className="rounded-lg border border-border/80"
+                      className="rounded-md border border-border/80"
                       onClick={(e) => {
                         e.preventDefault();
                         goToPage(filters.page + 1);
@@ -564,4 +564,3 @@ export function Explorer() {
     </div>
   );
 }
-

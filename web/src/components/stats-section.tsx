@@ -9,14 +9,17 @@ export async function StatsSection() {
   return (
     <section aria-label="Statistics" className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6">
       <div className="flex items-center gap-2 mb-6">
-        <ChartBarPeak className="size-4 text-muted-foreground" />
-        <h2 className="text-label-13 font-mono uppercase tracking-wider font-semibold text-foreground">
+        <ChartBarPeak className="size-4 text-ring" />
+        <h2 className="text-label-13 font-mono uppercase tracking-[0.18em] font-semibold text-foreground">
           {t("title")}
         </h2>
+        <span className="ml-auto hidden rounded-md border border-primary/30 bg-primary/10 px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-primary sm:inline-flex">
+          BUILD. COMPETE. INNOVATE.
+        </span>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card className="border-border/80 bg-card/80 transition-all duration-200 hover:border-gray-500 dark:hover:border-gray-500">
+        <Card className="border-border/80 bg-card/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-ring/45">
           <CardHeader className="pb-2">
             <CardTitle className="flex items-center justify-between text-label-12 font-medium text-muted-foreground">
               {t("totalCard")}
@@ -24,57 +27,57 @@ export async function StatsSection() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="font-mono text-heading-32 text-foreground">{stats.total}</p>
+            <p className="font-mono text-heading-32 text-ring">{stats.total}</p>
             <p className="mt-1 text-[11px] text-muted-foreground">{t("totalSub")}</p>
           </CardContent>
         </Card>
 
-        <Card className="border-border/80 bg-card/80 transition-all duration-200 hover:border-gray-500 dark:hover:border-gray-500">
+        <Card className="border-border/80 bg-card/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-ring/45">
           <CardHeader className="pb-2">
             <CardTitle className="flex items-center justify-between text-label-12 font-medium text-muted-foreground">
               {t("softwareCard")}
-              <CodeBracket className="size-4 text-blue-700 dark:text-blue-600" />
+              <CodeBracket className="size-4 text-ring" />
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="font-mono text-heading-32 text-foreground">{stats.software}</p>
+            <p className="font-mono text-heading-32 text-ring">{stats.software}</p>
             <p className="mt-1 text-[11px] text-muted-foreground">
               {t("softwareSub", { percent: ((stats.software / stats.total) * 100).toFixed(0) })}
             </p>
           </CardContent>
         </Card>
 
-        <Card className="border-border/80 bg-card/80 transition-all duration-200 hover:border-gray-500 dark:hover:border-gray-500">
+        <Card className="border-border/80 bg-card/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-400/45">
           <CardHeader className="pb-2">
             <CardTitle className="flex items-center justify-between text-label-12 font-medium text-muted-foreground">
               {t("hardwareCard")}
-              <Router className="size-4 text-amber-700 dark:text-amber-500" />
+              <Router className="size-4 text-amber-300" />
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="font-mono text-heading-32 text-foreground">{stats.hardware}</p>
+            <p className="font-mono text-heading-32 text-amber-300">{stats.hardware}</p>
             <p className="mt-1 text-[11px] text-muted-foreground">
               {t("hardwareSub", { percent: ((stats.hardware / stats.total) * 100).toFixed(0) })}
             </p>
           </CardContent>
         </Card>
 
-        <Card className="border-border/80 bg-card/80 transition-all duration-200 hover:border-gray-500 dark:hover:border-gray-500">
+        <Card className="border-border/80 bg-card/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/45">
           <CardHeader className="pb-2">
             <CardTitle className="flex items-center justify-between text-label-12 font-medium text-muted-foreground">
               {t("orgsCard")}
-              <Globe className="size-4 text-purple-700 dark:text-purple-500" />
+              <Globe className="size-4 text-primary" />
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="font-mono text-heading-32 text-foreground">{stats.orgs.length}</p>
+            <p className="font-mono text-heading-32 text-primary">{stats.orgs.length}</p>
             <p className="mt-1 text-[11px] text-muted-foreground">{t("orgsSub")}</p>
           </CardContent>
         </Card>
       </div>
 
       <div className="mt-6 grid gap-4 lg:grid-cols-2">
-        <Card className="border-border/80 bg-card/80">
+        <Card className="border-border/80 bg-card/85">
           <CardHeader className="pb-3 border-b border-border/60">
             <CardTitle className="text-heading-16 flex items-center justify-between">
               {t("themesCard")}
@@ -85,9 +88,9 @@ export async function StatsSection() {
             {stats.themes.slice(0, 8).map((t) => (
               <div key={t.name} className="flex items-center gap-3">
                 <span className="w-48 truncate text-xs font-medium text-foreground">{t.name}</span>
-                <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted/80">
+                <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted/80 ring-1 ring-border/50">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-blue-700 to-blue-500"
+                    className="h-full rounded-full bg-gradient-to-r from-ring to-emerald-300 shadow-[0_0_14px_rgb(0_212_255/0.35)]"
                     style={{ width: `${(t.count / stats.themes[0].count) * 100}%` }}
                   />
                 </div>
@@ -99,7 +102,7 @@ export async function StatsSection() {
           </CardContent>
         </Card>
 
-        <Card className="border-border/80 bg-card/80">
+        <Card className="border-border/80 bg-card/85">
           <CardHeader className="pb-3 border-b border-border/60">
             <CardTitle className="text-heading-16 flex items-center justify-between">
               {t("orgsCard2")}
@@ -110,9 +113,9 @@ export async function StatsSection() {
             {stats.orgs.slice(0, 8).map((o) => (
               <div key={o.name} className="flex items-center gap-3">
                 <span className="w-48 truncate text-xs font-medium text-foreground">{o.name}</span>
-                <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted/80">
+                <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted/80 ring-1 ring-border/50">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-purple-700 to-purple-500"
+                    className="h-full rounded-full bg-gradient-to-r from-primary to-amber-300 shadow-[0_0_14px_rgb(255_45_61/0.28)]"
                     style={{ width: `${(o.count / stats.orgs[0].count) * 100}%` }}
                   />
                 </div>
@@ -127,4 +130,3 @@ export async function StatsSection() {
     </section>
   );
 }
-

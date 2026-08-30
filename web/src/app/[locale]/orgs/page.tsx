@@ -46,7 +46,10 @@ export default async function OrgsIndexPage({
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6">
-      <div className="space-y-3 border-b border-border/60 pb-6">
+      <div className="space-y-3 border-b border-border/70 pb-6">
+        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+          TECHNEEKX // ORG GRID
+        </p>
         <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
           {stats.orgs.length} · SIH 2026
         </p>
@@ -65,12 +68,12 @@ export default async function OrgsIndexPage({
             <Link
               key={name}
               href={getPathname({ href: `/orgs/${orgSlugs[name]}`, locale })}
-              className="group flex items-center justify-between gap-3 rounded-xl border border-border/80 bg-card/80 px-4 py-3 transition-all hover:border-gray-500 dark:hover:border-gray-500 hover:shadow-md"
+              className="group flex items-center justify-between gap-3 rounded-md border border-border/80 bg-card/85 px-4 py-3 transition-all hover:-translate-y-0.5 hover:border-ring/45 hover:shadow-[0_18px_44px_rgb(0_0_0/0.28)]"
             >
               <span className="text-label-14 font-medium text-foreground group-hover:text-primary">
                 {name}
               </span>
-              <Badge variant="outline" className="font-mono text-[10px] shrink-0">
+              <Badge variant="outline" className="border-ring/30 bg-ring/8 font-mono text-[10px] text-ring shrink-0">
                 {count}
               </Badge>
             </Link>

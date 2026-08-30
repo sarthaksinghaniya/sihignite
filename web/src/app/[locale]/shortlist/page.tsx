@@ -39,7 +39,10 @@ export default async function ShortlistPage({
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6">
-      <div className="space-y-2 py-4">
+      <div className="space-y-3 border-b border-border/70 py-6">
+        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+          TECHNEEKX // SHORTLIST BAY
+        </p>
         <h1 className="text-heading-32 sm:text-heading-40">{t("title")}</h1>
         <p className="text-copy-14 text-muted-foreground">{t("subtitle")}</p>
       </div>

@@ -16,12 +16,16 @@ export async function SiteFooter() {
     "inline-flex items-center gap-1 text-label-13 text-muted-foreground transition-colors hover:text-foreground";
 
   return (
-    <footer className="mt-auto border-t border-border/80 bg-background/80 backdrop-blur-xs">
+    <footer className="mt-auto border-t border-border/80 bg-background/90 backdrop-blur-xs">
+      <div className="h-px bg-gradient-to-r from-transparent via-primary/45 to-transparent" />
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="space-y-3 sm:col-span-2 lg:col-span-1">
             <div className="flex flex-wrap items-center gap-2.5">
+              <span className="rounded-md border border-primary/35 bg-primary/10 px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+                TECHNEEKX
+              </span>
               <span className="text-heading-14">{th("brand")}</span>
               <span className="hidden text-muted-foreground sm:inline">/</span>
               <span className="hidden text-label-13 text-muted-foreground sm:inline">
@@ -47,11 +51,11 @@ export async function SiteFooter() {
               <span className="inline-flex items-center gap-1.5 rounded-md border border-border/80 bg-muted/40 px-2 py-1">
                 <Box className="size-3 text-gray-700 dark:text-gray-500" /> {stats.total} {t("pillTotal")}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-border/80 bg-muted/40 px-2 py-1">
-                <CodeBracket className="size-3 text-blue-700 dark:text-blue-600" /> {stats.software} {t("pillSoftware")}
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-ring/35 bg-ring/8 px-2 py-1 text-ring">
+                <CodeBracket className="size-3 text-ring" /> {stats.software} {t("pillSoftware")}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-border/80 bg-muted/40 px-2 py-1">
-                <Router className="size-3 text-amber-700 dark:text-amber-500" /> {stats.hardware} {t("pillHardware")}
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-amber-400/35 bg-amber-400/8 px-2 py-1 text-amber-300">
+                <Router className="size-3 text-amber-300" /> {stats.hardware} {t("pillHardware")}
               </span>
             </div>
           </div>
@@ -145,7 +149,7 @@ export async function SiteFooter() {
                 </a>
               ),
             })}{" "}
-            · CC-BY-4.0 · MIT
+            · CC-BY-4.0 · MIT · TECH × INNOVATION × COMPETITION
           </p>
         </div>
       </div>

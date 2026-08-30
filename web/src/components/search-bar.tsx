@@ -54,7 +54,7 @@ export function SearchBar() {
         }}
         className="group relative w-full max-w-2xl"
       >
-        <MagnifyingGlass className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-foreground" />
+        <MagnifyingGlass className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-ring transition-colors group-focus-within:text-primary" />
         <PopoverTrigger
           nativeButton={false}
           render={<div className="w-full" />}
@@ -67,7 +67,7 @@ export function SearchBar() {
             }}
             onFocus={() => setOpen(true)}
             placeholder={t("searchPlaceholder")}
-            className="h-12 rounded-xl border-border/80 bg-background/90 pl-11 pr-20 text-copy-16 shadow-xs backdrop-blur-md transition-all focus-visible:border-gray-500 dark:focus-visible:border-gray-500 focus-visible:ring-1 focus-visible:ring-blue-600/40"
+            className="h-13 rounded-md border-border/90 bg-background/92 pl-11 pr-20 font-mono text-copy-16 shadow-[0_20px_60px_rgb(0_0_0/0.32),inset_0_1px_0_rgb(255_255_255/0.06)] backdrop-blur-md transition-all focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/35"
             aria-label={t("searchAria")}
           />
         </PopoverTrigger>

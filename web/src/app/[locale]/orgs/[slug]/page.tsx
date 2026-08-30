@@ -115,7 +115,8 @@ export default async function OrgPage({
         </BreadcrumbList>
       </Breadcrumb>
 
-      <div className="space-y-6 border-b border-border/60 py-6">
+      <div className="relative space-y-6 overflow-hidden border-b border-border/70 py-6">
+        <div className="pointer-events-none absolute right-0 top-0 hidden h-px w-1/3 bg-gradient-to-l from-ring/50 to-transparent md:block" />
         <div className="flex flex-wrap items-center gap-3">
           <Badge variant="secondary" className="gap-1.5 px-2.5 py-1">
             <Globe className="size-3.5" />
@@ -123,6 +124,9 @@ export default async function OrgPage({
               {t("breadcrumbOrgs")}
             </span>
           </Badge>
+          <span className="rounded-md border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+            TECHNEEKX // ORG TELEMETRY
+          </span>
         </div>
         <h1 className="text-heading-32 sm:text-heading-40 text-foreground">
           {name}
@@ -131,14 +135,14 @@ export default async function OrgPage({
           {t("orgDesc", { count: ps.length, org: name, software, hardware })}
         </p>
         <div className="flex flex-wrap items-center gap-2.5 text-label-12 font-medium">
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-background/80 px-3 py-1.5 font-mono text-muted-foreground">
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-border/80 bg-background/80 px-3 py-1.5 font-mono text-muted-foreground">
             <strong className="font-bold text-foreground">{ps.length}</strong>{" "}
             {t("statementsCount", { count: ps.length })}
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-blue-600/30 bg-blue-600/10 px-3 py-1.5 font-mono text-blue-700 dark:text-blue-600">
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-ring/35 bg-ring/10 px-3 py-1.5 font-mono text-ring">
             <strong className="font-bold">{software}</strong> {t("software")}
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-600/30 bg-amber-600/10 px-3 py-1.5 font-mono text-amber-700 dark:text-amber-500">
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-amber-400/35 bg-amber-400/10 px-3 py-1.5 font-mono text-amber-300">
             <strong className="font-bold">{hardware}</strong> {t("hardware")}
           </span>
         </div>
@@ -150,7 +154,7 @@ export default async function OrgPage({
         ))}
       </div>
 
-      <div className="space-y-3 border-t border-border/60 py-6">
+      <div className="space-y-3 border-t border-border/70 py-6">
         <h2 className="text-heading-16">{t("relatedOrgs")}</h2>
         <div className="flex flex-wrap gap-2">
           {related.map((n) => (

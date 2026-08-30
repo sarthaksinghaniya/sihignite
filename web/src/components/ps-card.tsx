@@ -31,15 +31,15 @@ export function PsCard({
   const t = useTranslations("card");
 
   const cardClass =
-    "group relative overflow-hidden rounded-xl border border-border/70 bg-card/80 transition-all duration-200 hover:border-foreground/25 hover:shadow-lg dark:hover:border-foreground/30 dark:hover:shadow-primary/5" +
+    "group relative overflow-hidden rounded-md border border-border/70 bg-card/88 transition-all duration-200 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-primary/70 before:via-ring/45 before:to-transparent hover:-translate-y-0.5 hover:border-ring/45 hover:shadow-[0_22px_55px_rgb(0_0_0/0.34),0_0_26px_rgb(0_212_255/0.08)]" +
     (variant === "grid" ? " flex h-full flex-col" : "");
 
   const categoryPill = (
     <span
       className={
         isSoftware
-          ? "inline-flex items-center rounded-md border border-blue-600/30 bg-blue-600/10 px-2 py-0.5 font-mono text-[11px] font-medium text-blue-700 dark:text-blue-600"
-          : "inline-flex items-center rounded-md border border-amber-600/30 bg-amber-600/10 px-2 py-0.5 font-mono text-[11px] font-medium text-amber-700 dark:text-amber-500"
+          ? "inline-flex items-center rounded-md border border-ring/35 bg-ring/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-ring"
+          : "inline-flex items-center rounded-md border border-amber-400/35 bg-amber-400/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-300"
       }
     >
       {ps.category}
@@ -47,7 +47,7 @@ export function PsCard({
   );
 
   const themeTag = (
-    <span className="inline-flex items-center gap-1 rounded-md border border-border/60 bg-muted/40 px-2 py-0.5 text-[11px] font-normal text-muted-foreground transition-colors group-hover:border-border/80">
+    <span className="inline-flex items-center gap-1 rounded-md border border-border/60 bg-muted/50 px-2 py-0.5 text-[11px] font-normal text-muted-foreground transition-colors group-hover:border-ring/35">
       <Flag className="size-3 text-muted-foreground/70 shrink-0" />
       <span className="truncate max-w-[150px] sm:max-w-[180px]">{ps.theme}</span>
     </span>
@@ -55,8 +55,8 @@ export function PsCard({
 
   const datasetTag =
     ps.dataset_link.trim() ? (
-      <span className="inline-flex items-center gap-1 rounded-md border border-green-600/30 bg-green-600/10 px-2 py-0.5 font-mono text-[10.5px] font-medium text-green-700 dark:text-green-500">
-        <Database className="size-3 text-green-700 dark:text-green-500 shrink-0" />
+      <span className="inline-flex items-center gap-1 rounded-md border border-emerald-400/35 bg-emerald-400/10 px-2 py-0.5 font-mono text-[10.5px] font-semibold text-emerald-300">
+        <Database className="size-3 text-emerald-300 shrink-0" />
         Dataset
       </span>
     ) : null;
@@ -76,7 +76,7 @@ export function PsCard({
           <CardContent className="flex flex-1 items-start gap-4 p-5">
             <div className="flex min-w-0 flex-1 flex-col gap-2.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center rounded-md border border-border/60 bg-muted/70 px-2 py-0.5 font-mono text-[11px] font-semibold text-foreground tracking-tight">
+                <span className="inline-flex items-center rounded-md border border-primary/45 bg-primary/10 px-2 py-0.5 font-mono text-[11px] font-bold text-foreground">
                   {ps.ps_number}
                 </span>
                 {categoryPill}
@@ -84,7 +84,7 @@ export function PsCard({
                 {datasetTag}
               </div>
 
-              <h3 className="line-clamp-2 text-heading-16 text-foreground transition-colors group-hover:text-primary flex items-start justify-between gap-2">
+              <h3 className="line-clamp-2 text-heading-16 text-foreground transition-colors group-hover:text-ring flex items-start justify-between gap-2">
                 <span>
                   <Highlight text={title} />
                 </span>
@@ -125,7 +125,7 @@ export function PsCard({
         <CardContent className="flex flex-1 flex-col justify-between gap-4 p-5">
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center rounded-md border border-border/60 bg-muted/70 px-2 py-0.5 font-mono text-[11px] font-semibold text-foreground tracking-tight shadow-2xs">
+                <span className="inline-flex items-center rounded-md border border-primary/45 bg-primary/10 px-2 py-0.5 font-mono text-[11px] font-bold text-foreground shadow-2xs">
                 {ps.ps_number}
               </span>
               <div className="flex items-center gap-1.5">
@@ -135,7 +135,7 @@ export function PsCard({
             </div>
 
             <div className="space-y-2.5">
-              <h3 className="line-clamp-2 text-heading-16 text-foreground transition-colors group-hover:text-primary flex items-start justify-between gap-2 leading-snug">
+              <h3 className="line-clamp-2 text-heading-16 text-foreground transition-colors group-hover:text-ring flex items-start justify-between gap-2 leading-snug">
                 <span>
                   <Highlight text={title} />
                 </span>

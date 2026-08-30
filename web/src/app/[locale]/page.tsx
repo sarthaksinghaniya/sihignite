@@ -91,10 +91,22 @@ export default async function HomePage({
       <section className="relative overflow-hidden border-b border-border/60 bg-radial-glow py-16 sm:py-24">
         {/* Background Grid Pattern */}
         <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
+        <div className="pointer-events-none absolute left-0 top-10 hidden h-px w-1/3 bg-gradient-to-r from-primary/70 to-transparent lg:block" />
+        <div className="pointer-events-none absolute right-0 top-28 hidden h-px w-1/4 bg-gradient-to-l from-ring/60 to-transparent lg:block" />
+        <div className="pointer-events-none absolute -right-16 bottom-8 hidden h-44 w-96 -skew-x-12 border-y border-ring/15 bg-[linear-gradient(90deg,transparent,rgb(0_212_255/0.06),transparent)] lg:block" />
 
         <div className="relative mx-auto flex max-w-5xl flex-col items-center gap-8 px-4 text-center sm:px-6">
+          <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+            <span className="rounded-md border border-primary/35 bg-primary/10 px-2.5 py-1 text-primary">
+              TECHNEEKX // SYSTEM
+            </span>
+            <span className="rounded-md border border-ring/30 bg-ring/8 px-2.5 py-1 text-ring">
+              RACE CONTROL
+            </span>
+          </div>
+
           {/* Release Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-background/90 px-3.5 py-1 text-label-12 font-medium text-muted-foreground shadow-2xs backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 rounded-md border border-border/80 bg-background/90 px-3.5 py-1.5 text-label-12 font-medium text-muted-foreground shadow-[0_12px_30px_rgb(0_0_0/0.2)] backdrop-blur-md">
             <span className="relative flex size-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-600 opacity-75" />
               <span className="relative inline-flex size-2 rounded-full bg-green-600" />
@@ -108,7 +120,7 @@ export default async function HomePage({
 
           {/* Heading */}
           <div className="space-y-4 max-w-3xl">
-            <h1 className="text-heading-32 sm:text-heading-56 text-balance bg-gradient-to-b from-foreground via-foreground/90 to-foreground/60 bg-clip-text text-transparent">
+            <h1 className="text-heading-32 sm:text-heading-56 text-balance bg-gradient-to-b from-foreground via-foreground/90 to-muted-foreground bg-clip-text text-transparent drop-shadow-[0_0_34px_rgb(0_212_255/0.10)]">
               {t("hero.title")}
             </h1>
             <p className="mx-auto max-w-2xl text-copy-18 text-muted-foreground">
@@ -133,23 +145,23 @@ export default async function HomePage({
 
           {/* Stat Pills */}
           <div className="flex flex-wrap items-center justify-center gap-2.5 text-label-12 font-medium">
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-background/80 px-3 py-1.5 font-mono text-muted-foreground backdrop-blur-xs shadow-2xs">
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-border/80 bg-background/80 px-3 py-1.5 font-mono text-muted-foreground backdrop-blur-xs shadow-2xs telemetry-border">
               <Box className="size-3.5 text-gray-700 dark:text-gray-500" />
               <strong className="font-bold text-foreground">{stats.total}</strong>{" "}
               {t("hero.pillTotal")}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-background/80 px-3 py-1.5 font-mono text-muted-foreground backdrop-blur-xs shadow-2xs">
-              <CodeBracket className="size-3.5 text-blue-700 dark:text-blue-600" />
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-ring/35 bg-ring/8 px-3 py-1.5 font-mono text-ring backdrop-blur-xs shadow-2xs">
+              <CodeBracket className="size-3.5 text-ring" />
               <strong className="font-bold text-foreground">{stats.software}</strong>{" "}
               {t("hero.pillSoftware")}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-background/80 px-3 py-1.5 font-mono text-muted-foreground backdrop-blur-xs shadow-2xs">
-              <Router className="size-3.5 text-amber-700 dark:text-amber-500" />
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-amber-500/35 bg-amber-500/10 px-3 py-1.5 font-mono text-amber-300 backdrop-blur-xs shadow-2xs">
+              <Router className="size-3.5 text-amber-300" />
               <strong className="font-bold text-foreground">{stats.hardware}</strong>{" "}
               {t("hero.pillHardware")}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-background/80 px-3 py-1.5 font-mono text-muted-foreground backdrop-blur-xs shadow-2xs">
-              <Globe className="size-3.5 text-purple-700 dark:text-purple-500" />
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-primary/35 bg-primary/10 px-3 py-1.5 font-mono text-primary backdrop-blur-xs shadow-2xs">
+              <Globe className="size-3.5 text-primary" />
               <strong className="font-bold text-foreground">{stats.orgs.length}</strong>{" "}
               {t("hero.pillOrgs")}
             </span>

@@ -39,9 +39,9 @@ export function ShortlistView() {
 
   if (items.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border/80 py-20 text-center bg-card/40">
-        <div className="flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground shadow-2xs">
-          <Star className="size-6 text-muted-foreground" />
+      <div className="flex flex-col items-center justify-center gap-3 rounded-md border border-dashed border-ring/35 py-20 text-center bg-card/50 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)]">
+        <div className="flex size-12 items-center justify-center rounded-md border border-primary/35 bg-primary/10 text-primary shadow-2xs">
+          <Star className="size-6 text-primary" />
         </div>
         <p className="text-base font-semibold text-foreground">{t("emptyTitle")}</p>
         <p className="max-w-sm text-xs text-muted-foreground leading-relaxed">
@@ -51,7 +51,7 @@ export function ShortlistView() {
           render={<Link href="/" />}
           nativeButton={false}
           size="sm"
-          className="mt-2 gap-2 rounded-lg"
+          className="mt-2 gap-2 rounded-md"
         >
           {t("browse")}
         </Button>
@@ -108,7 +108,7 @@ export function ShortlistView() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 pb-4">
         <div className="flex items-center gap-2">
           <p className="font-mono text-xs text-muted-foreground">
             {t("count", { count: items.length })}
@@ -120,7 +120,7 @@ export function ShortlistView() {
             variant="outline"
             size="sm"
             onClick={exportCsv}
-            className="gap-1.5 rounded-lg border-border/80 text-xs font-medium"
+            className="gap-1.5 rounded-md border-border/80 text-xs font-medium"
           >
             <FloppyDisk className="size-3.5" />
             {t("exportCsv")}
@@ -129,7 +129,7 @@ export function ShortlistView() {
             variant="outline"
             size="sm"
             onClick={copyMarkdown}
-            className="gap-1.5 rounded-lg border-border/80 text-xs font-medium"
+            className="gap-1.5 rounded-md border-border/80 text-xs font-medium"
           >
             <FileTextIcon className="size-3.5" />
             {t("copyMarkdown")}
@@ -138,7 +138,7 @@ export function ShortlistView() {
             variant="ghost"
             size="sm"
             onClick={clear}
-            className="gap-1.5 rounded-lg text-xs font-medium text-muted-foreground hover:text-destructive"
+            className="gap-1.5 rounded-md text-xs font-medium text-muted-foreground hover:text-destructive"
           >
             <Cross className="size-3.5" />
             {t("clear")}
