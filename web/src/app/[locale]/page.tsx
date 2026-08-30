@@ -67,13 +67,13 @@ export default async function HomePage({
               "@type": "DataDownload",
               encodingFormat: "application/json",
               contentUrl:
-                "https://github.com/vedantchalke36/sih-2026-problem-statements/blob/main/data/sih2026_ps.json",
+                "https://github.com/sarthaksinghaniya/sih-2026-problem-statements/blob/main/data/sih2026_ps.json",
             },
             {
               "@type": "DataDownload",
               encodingFormat: "text/csv",
               contentUrl:
-                "https://github.com/vedantchalke36/sih-2026-problem-statements/blob/main/data/sih2026_ps.csv",
+                "https://github.com/sarthaksinghaniya/sih-2026-problem-statements/blob/main/data/sih2026_ps.csv",
             },
           ],
           variableMeasured: [

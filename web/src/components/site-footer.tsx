@@ -167,7 +167,7 @@ export async function SiteFooter() {
               {t.rich("madeBy", {
                 author: (chunks) => (
                   <a
-                    href="https://github.com/vedantchalke36"
+                    href="https://github.com/sarthaksinghaniya"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-medium text-foreground underline underline-offset-3 hover:text-primary transition-colors"
