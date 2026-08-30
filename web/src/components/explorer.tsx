@@ -75,14 +75,14 @@ function CategoryTabs({
       }}
       className="w-full sm:w-auto"
     >
-      <TabsList className="grid w-full grid-cols-3 rounded-md border border-border/70 bg-muted/55 p-1 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)] sm:w-auto">
-        <TabsTrigger value="all" className="rounded-md font-mono text-xs font-semibold px-3 transition-all data-active:border-ring/40">
+      <TabsList className="grid w-full grid-cols-3 rounded-xl border border-white/10 bg-white/[0.04] p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl sm:w-auto">
+        <TabsTrigger value="all" className="rounded-lg font-sans text-xs font-semibold px-3 py-1.5 transition-all data-active:bg-white/10 data-active:text-white data-active:shadow-xs data-active:border-white/10">
           {t("tabAll", { count: stats.total })}
         </TabsTrigger>
-        <TabsTrigger value="Software" className="rounded-md font-mono text-xs font-semibold px-3 transition-all data-active:border-ring/40">
+        <TabsTrigger value="Software" className="rounded-lg font-sans text-xs font-semibold px-3 py-1.5 transition-all data-active:bg-ring/15 data-active:text-ring data-active:shadow-xs data-active:border-ring/30">
           {t("tabSoftware", { count: stats.software })}
         </TabsTrigger>
-        <TabsTrigger value="Hardware" className="rounded-md font-mono text-xs font-semibold px-3 transition-all data-active:border-ring/40">
+        <TabsTrigger value="Hardware" className="rounded-lg font-sans text-xs font-semibold px-3 py-1.5 transition-all data-active:bg-amber-400/15 data-active:text-amber-300 data-active:shadow-xs data-active:border-amber-400/30">
           {t("tabHardware", { count: stats.hardware })}
         </TabsTrigger>
       </TabsList>
@@ -125,29 +125,29 @@ function FilterControls({
   }, [themeSearch]);
 
   return (
-    <Card className="rounded-md border border-border/75 bg-card/90 shadow-2xs backdrop-blur-sm telemetry-border">
-      <CardHeader className="p-4 pb-3 border-b border-border/60">
-        <CardTitle className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-foreground">
+    <Card className="rounded-2xl border border-white/10 bg-white/[0.03] shadow-lg backdrop-blur-xl telemetry-border">
+      <CardHeader className="p-4 pb-3 border-b border-white/10">
+        <CardTitle className="flex items-center justify-between text-xs font-bold uppercase tracking-[0.14em] text-foreground">
           <span className="flex items-center gap-2">
             <SettingsSliders className="size-4 text-ring" />
             {t("filterLabel")}
           </span>
           {activeCount > 0 ? (
             <div className="flex items-center gap-1.5">
-              <Badge variant="default" className="font-mono text-[10px] h-4 px-1.5 rounded-md">
+              <Badge variant="default" className="font-mono text-[10px] h-4 px-1.5 rounded-full bg-primary text-white">
                 {activeCount} {t("activeBadge")}
               </Badge>
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-5 px-1.5 text-[10px] text-muted-foreground hover:text-foreground"
+                className="h-5 px-1.5 text-[10px] text-muted-foreground hover:text-foreground rounded-lg"
                 onClick={onReset}
               >
                 Reset
               </Button>
             </div>
           ) : (
-            <Badge variant="outline" className="border-ring/30 bg-ring/8 font-mono text-[10px] text-ring">
+            <Badge variant="outline" className="border-ring/30 bg-ring/10 font-mono text-[10px] text-ring rounded-full">
               {stats.total} {t("totalBadge")}
             </Badge>
           )}
@@ -157,7 +157,7 @@ function FilterControls({
       <CardContent className="p-4 space-y-4">
         {/* Organization Filter */}
         <div className="space-y-2">
-          <Label htmlFor="org-filter" className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+          <Label htmlFor="org-filter" className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
             <Globe className="size-3.5 text-muted-foreground" />
             {t("orgFilter")}
           </Label>
@@ -165,7 +165,7 @@ function FilterControls({
             value={filters.org || "all"}
             onValueChange={(v) => setFilter("org", v === "all" ? "" : (v ?? ""))}
           >
-            <SelectTrigger id="org-filter" className="w-full h-9 rounded-md border-border/70 bg-background text-xs">
+            <SelectTrigger id="org-filter" className="w-full h-9 rounded-xl border-white/10 bg-white/[0.04] text-xs">
               <SelectValue>
                 {filters.org ? filters.org : t("allOrgs", { count: stats.orgs.length })}
               </SelectValue>

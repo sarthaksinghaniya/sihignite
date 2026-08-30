@@ -54,7 +54,7 @@ export function SearchBar() {
         }}
         className="group relative w-full max-w-2xl"
       >
-        <MagnifyingGlass className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-ring transition-colors group-focus-within:text-primary" />
+        <MagnifyingGlass className="pointer-events-none absolute top-1/2 left-4 size-4.5 -translate-y-1/2 text-ring transition-colors group-focus-within:text-primary" />
         <PopoverTrigger
           nativeButton={false}
           render={<div className="w-full" />}
@@ -67,7 +67,7 @@ export function SearchBar() {
             }}
             onFocus={() => setOpen(true)}
             placeholder={t("searchPlaceholder")}
-            className="h-13 rounded-md border-border/90 bg-background/92 pl-11 pr-20 font-mono text-copy-16 shadow-[0_20px_60px_rgb(0_0_0/0.32),inset_0_1px_0_rgb(255_255_255/0.06)] backdrop-blur-md transition-all focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/35"
+            className="h-14 rounded-2xl border border-white/12 bg-white/[0.05] pl-12 pr-20 font-sans text-sm sm:text-base text-foreground placeholder:text-muted-foreground/70 shadow-[0_16px_40px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-2xl transition-all duration-300 focus-visible:border-ring/60 focus-visible:ring-4 focus-visible:ring-ring/20 focus-visible:shadow-[0_20px_50px_rgba(0,212,255,0.15)]"
             aria-label={t("searchAria")}
           />
         </PopoverTrigger>
@@ -77,7 +77,7 @@ export function SearchBar() {
             variant="ghost"
             size="icon-xs"
             aria-label={ts("clear")}
-            className="absolute top-1/2 right-12 size-6 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+            className="absolute top-1/2 right-12 size-7 -translate-y-1/2 rounded-full text-muted-foreground hover:bg-white/10 hover:text-foreground transition-colors"
             onClick={() => {
               setQuery("");
               setOpen(false);
@@ -86,7 +86,7 @@ export function SearchBar() {
             <Cross className="size-3.5" />
           </Button>
         )}
-        <Kbd className="pointer-events-none absolute top-1/2 right-3.5 hidden size-5 -translate-y-1/2 items-center justify-center shadow-2xs sm:flex">
+        <Kbd className="pointer-events-none absolute top-1/2 right-4 hidden size-6 -translate-y-1/2 items-center justify-center rounded-lg border border-white/10 bg-white/10 font-mono text-[11px] text-muted-foreground shadow-2xs sm:flex">
           ⏎
         </Kbd>
       </form>
@@ -97,7 +97,7 @@ export function SearchBar() {
         sideOffset={8}
         initialFocus={false}
         finalFocus={false}
-        className="w-(--anchor-width) max-w-2xl p-2"
+        className="w-(--anchor-width) max-w-2xl rounded-2xl border border-white/12 bg-card/92 p-2 shadow-[0_24px_60px_rgba(0,0,0,0.6)] backdrop-blur-2xl"
       >
         {results.length > 0 && (
           <div className="space-y-1">

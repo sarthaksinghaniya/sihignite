@@ -18,48 +18,50 @@ export function SiteHeader({ onOpenCommand }: { onOpenCommand: () => void }) {
   const t = useTranslations("header");
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border/80 bg-background/88 shadow-[0_1px_0_rgb(255_255_255/0.04),0_16px_42px_rgb(0_0_0/0.22)] backdrop-blur-xl">
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-ring/45 to-transparent" />
+    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-background/80 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-2xl">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-ring/40 to-transparent" />
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link
           href="/"
-          className="group flex min-w-0 items-center gap-2.5 font-medium text-foreground transition-opacity hover:opacity-95"
+          className="group flex min-w-0 items-center gap-3 font-medium text-foreground transition-all hover:opacity-95"
         >
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-md border border-primary/55 bg-primary/12 font-mono text-[11px] font-black text-primary shadow-[0_0_24px_rgb(255_45_61/0.18)]">
+          <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-primary/50 bg-primary/15 font-mono text-[12px] font-black text-primary shadow-[0_0_24px_rgba(255,45,61,0.3)] transition-transform group-hover:scale-105">
             TX
-          </span>
+          </div>
           <span className="flex min-w-0 flex-col leading-none">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-primary">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
               TECHNEEKX
             </span>
             <span className="mt-1 flex min-w-0 items-center gap-2">
-              <span className="truncate text-heading-14">{t("brand")}</span>
-              <span className="hidden text-muted-foreground sm:inline">/</span>
-              <span className="hidden text-label-13 text-muted-foreground sm:inline">
+              <span className="truncate text-sm sm:text-base font-bold tracking-tight text-foreground">
+                {t("brand")}
+              </span>
+              <span className="hidden text-muted-foreground/60 sm:inline">/</span>
+              <span className="hidden text-xs text-muted-foreground/90 sm:inline">
                 {t("brandSub")}
               </span>
             </span>
           </span>
           <Badge
             variant="outline"
-            className="hidden border-ring/35 bg-ring/8 font-mono text-[10px] text-ring sm:inline-flex"
+            className="hidden rounded-lg border-ring/30 bg-ring/10 font-mono text-[10px] font-semibold text-ring shadow-xs sm:inline-flex"
           >
             {t("version")}
           </Badge>
         </Link>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <Button
             variant="outline"
             size="sm"
-            className="hidden h-9 w-64 justify-between rounded-md border-border/80 bg-muted/40 px-3 font-mono text-xs text-muted-foreground hover:border-ring/45 hover:bg-muted hover:text-foreground md:flex"
+            className="hidden h-9 w-64 justify-between rounded-xl border-white/10 bg-white/[0.04] px-3 font-sans text-xs text-muted-foreground hover:border-ring/40 hover:bg-white/[0.08] hover:text-foreground shadow-2xs backdrop-blur-md md:flex"
             onClick={onOpenCommand}
           >
             <span className="flex items-center gap-2">
               <MagnifyingGlass className="size-3.5 text-muted-foreground" />
               {t("search")}
             </span>
-            <Kbd className="pointer-events-none hidden size-5 items-center justify-center shadow-2xs sm:flex">
+            <Kbd className="pointer-events-none hidden size-5 items-center justify-center rounded-md border border-white/10 bg-white/10 font-mono text-[10px] shadow-2xs sm:flex">
               ⌘K
             </Kbd>
           </Button>
@@ -67,7 +69,7 @@ export function SiteHeader({ onOpenCommand }: { onOpenCommand: () => void }) {
           <Button
             variant="outline"
             size="icon-sm"
-            className="md:hidden"
+            className="rounded-xl border-white/10 bg-white/[0.04] md:hidden"
             aria-label={t("search")}
             onClick={onOpenCommand}
           >
@@ -76,19 +78,16 @@ export function SiteHeader({ onOpenCommand }: { onOpenCommand: () => void }) {
 
           <Link href="/shortlist" aria-label={t("shortlist")}>
             <Button
-            variant="outline"
-            size="sm"
-            className="relative h-9 gap-1.5 rounded-md border-border/80 px-3 text-xs font-semibold"
-          >
-              <Star className="size-3.5" />
+              variant="outline"
+              size="sm"
+              className="relative h-9 gap-1.5 rounded-xl border-white/10 bg-white/[0.04] px-3 text-xs font-semibold hover:border-amber-400/40 hover:bg-white/[0.08] transition-all shadow-2xs backdrop-blur-md"
+            >
+              <Star className="size-3.5 text-amber-300" />
               <span className="hidden sm:inline">{t("shortlist")}</span>
               {mounted && shortlisted.size > 0 ? (
-                <Badge
-                  variant="default"
-                  className="ml-0.5 h-4 min-w-4 rounded-full px-1.5 font-mono text-[10px] font-semibold"
-                >
+                <span className="ml-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1.5 font-mono text-[10px] font-bold text-white shadow-[0_0_10px_rgba(255,45,61,0.6)]">
                   {shortlisted.size}
-                </Badge>
+                </span>
               ) : null}
             </Button>
           </Link>
