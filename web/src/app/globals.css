@@ -1,0 +1,592 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Geist design system tokens (https://vercel.com/geist)
+   Colors from the official ds-* scales (gray, blue, red, amber, teal, purple,
+   pink), typography from the Geist Core typescale, materials for radii. */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", "Roboto", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* TechNeekX race-control typography scale */
+  --text-heading-72: 72px;
+  --text-heading-72--line-height: 72px;
+  --text-heading-72--letter-spacing: 0;
+  --text-heading-72--font-weight: 760;
+  --text-heading-56: 56px;
+  --text-heading-56--line-height: 56px;
+  --text-heading-56--letter-spacing: 0;
+  --text-heading-56--font-weight: 760;
+  --text-heading-48: 48px;
+  --text-heading-48--line-height: 56px;
+  --text-heading-48--letter-spacing: 0;
+  --text-heading-48--font-weight: 740;
+  --text-heading-40: 40px;
+  --text-heading-40--line-height: 48px;
+  --text-heading-40--letter-spacing: 0;
+  --text-heading-40--font-weight: 740;
+  --text-heading-32: 32px;
+  --text-heading-32--line-height: 40px;
+  --text-heading-32--letter-spacing: 0;
+  --text-heading-32--font-weight: 720;
+  --text-heading-24: 24px;
+  --text-heading-24--line-height: 32px;
+  --text-heading-24--letter-spacing: 0;
+  --text-heading-24--font-weight: 700;
+  --text-heading-20: 20px;
+  --text-heading-20--line-height: 26px;
+  --text-heading-20--letter-spacing: 0;
+  --text-heading-20--font-weight: 680;
+  --text-heading-16: 16px;
+  --text-heading-16--line-height: 24px;
+  --text-heading-16--letter-spacing: 0;
+  --text-heading-16--font-weight: 680;
+  --text-heading-14: 14px;
+  --text-heading-14--line-height: 20px;
+  --text-heading-14--letter-spacing: 0;
+  --text-heading-14--font-weight: 680;
+
+  --text-copy-24: 24px;
+  --text-copy-24--line-height: 36px;
+  --text-copy-20: 20px;
+  --text-copy-20--line-height: 36px;
+  --text-copy-18: 18px;
+  --text-copy-18--line-height: 28px;
+  --text-copy-16: 16px;
+  --text-copy-16--line-height: 24px;
+  --text-copy-14: 14px;
+  --text-copy-14--line-height: 20px;
+  --text-copy-13: 13px;
+  --text-copy-13--line-height: 18px;
+  --text-copy-13-mono: 13px;
+  --text-copy-13-mono--line-height: 18px;
+  --text-copy-13-mono--font-family: var(--font-mono);
+
+  --text-label-20: 20px;
+  --text-label-20--line-height: 28px;
+  --text-label-18: 18px;
+  --text-label-18--line-height: 24px;
+  --text-label-16: 16px;
+  --text-label-16--line-height: 20px;
+  --text-label-14: 14px;
+  --text-label-14--line-height: 20px;
+  --text-label-13: 13px;
+  --text-label-13--line-height: 16px;
+  --text-label-12: 12px;
+  --text-label-12--line-height: 16px;
+  --text-label-14-mono: 14px;
+  --text-label-14-mono--line-height: 20px;
+  --text-label-14-mono--font-family: var(--font-mono);
+
+  --text-button-16: 16px;
+  --text-button-16--line-height: 20px;
+  --text-button-16--font-weight: 500;
+  --text-button-14: 14px;
+  --text-button-14--line-height: 20px;
+  --text-button-14--font-weight: 500;
+  --text-button-12: 12px;
+  --text-button-12--line-height: 16px;
+  --text-button-12--font-weight: 500;
+
+  /* Full Geist palette as theme-aware utilities (ds scales) */
+  --color-gray-100: var(--ds-gray-100);
+  --color-gray-200: var(--ds-gray-200);
+  --color-gray-300: var(--ds-gray-300);
+  --color-gray-400: var(--ds-gray-400);
+  --color-gray-500: var(--ds-gray-500);
+  --color-gray-600: var(--ds-gray-600);
+  --color-gray-700: var(--ds-gray-700);
+  --color-gray-800: var(--ds-gray-800);
+  --color-gray-900: var(--ds-gray-900);
+  --color-gray-1000: var(--ds-gray-1000);
+  --color-blue-100: var(--ds-blue-100);
+  --color-blue-200: var(--ds-blue-200);
+  --color-blue-300: var(--ds-blue-300);
+  --color-blue-400: var(--ds-blue-400);
+  --color-blue-500: var(--ds-blue-500);
+  --color-blue-600: var(--ds-blue-600);
+  --color-blue-700: var(--ds-blue-700);
+  --color-blue-800: var(--ds-blue-800);
+  --color-blue-900: var(--ds-blue-900);
+  --color-blue-1000: var(--ds-blue-1000);
+  --color-red-100: var(--ds-red-100);
+  --color-red-200: var(--ds-red-200);
+  --color-red-300: var(--ds-red-300);
+  --color-red-400: var(--ds-red-400);
+  --color-red-500: var(--ds-red-500);
+  --color-red-600: var(--ds-red-600);
+  --color-red-700: var(--ds-red-700);
+  --color-red-800: var(--ds-red-800);
+  --color-red-900: var(--ds-red-900);
+  --color-red-1000: var(--ds-red-1000);
+  --color-amber-100: var(--ds-amber-100);
+  --color-amber-200: var(--ds-amber-200);
+  --color-amber-300: var(--ds-amber-300);
+  --color-amber-400: var(--ds-amber-400);
+  --color-amber-500: var(--ds-amber-500);
+  --color-amber-600: var(--ds-amber-600);
+  --color-amber-700: var(--ds-amber-700);
+  --color-amber-800: var(--ds-amber-800);
+  --color-amber-900: var(--ds-amber-900);
+  --color-amber-1000: var(--ds-amber-1000);
+  --color-green-100: var(--ds-green-100);
+  --color-green-200: var(--ds-green-200);
+  --color-green-300: var(--ds-green-300);
+  --color-green-400: var(--ds-green-400);
+  --color-green-500: var(--ds-green-500);
+  --color-green-600: var(--ds-green-600);
+  --color-green-700: var(--ds-green-700);
+  --color-green-800: var(--ds-green-800);
+  --color-green-900: var(--ds-green-900);
+  --color-green-1000: var(--ds-green-1000);
+  --color-teal-100: var(--ds-teal-100);
+  --color-teal-200: var(--ds-teal-200);
+  --color-teal-300: var(--ds-teal-300);
+  --color-teal-400: var(--ds-teal-400);
+  --color-teal-500: var(--ds-teal-500);
+  --color-teal-600: var(--ds-teal-600);
+  --color-teal-700: var(--ds-teal-700);
+  --color-teal-800: var(--ds-teal-800);
+  --color-teal-900: var(--ds-teal-900);
+  --color-teal-1000: var(--ds-teal-1000);
+  --color-purple-100: var(--ds-purple-100);
+  --color-purple-200: var(--ds-purple-200);
+  --color-purple-300: var(--ds-purple-300);
+  --color-purple-400: var(--ds-purple-400);
+  --color-purple-500: var(--ds-purple-500);
+  --color-purple-600: var(--ds-purple-600);
+  --color-purple-700: var(--ds-purple-700);
+  --color-purple-800: var(--ds-purple-800);
+  --color-purple-900: var(--ds-purple-900);
+  --color-purple-1000: var(--ds-purple-1000);
+  --color-pink-100: var(--ds-pink-100);
+  --color-pink-200: var(--ds-pink-200);
+  --color-pink-300: var(--ds-pink-300);
+  --color-pink-400: var(--ds-pink-400);
+  --color-pink-500: var(--ds-pink-500);
+  --color-pink-600: var(--ds-pink-600);
+  --color-pink-700: var(--ds-pink-700);
+  --color-pink-800: var(--ds-pink-800);
+  --color-pink-900: var(--ds-pink-900);
+  --color-pink-1000: var(--ds-pink-1000);
+  --color-background-200: var(--background-200);
+}
+
+/* Geist gray / blue / accent scales, mapped to shadcn semantic tokens */
+:root {
+  --ds-gray-100: #f2f2f2;
+  --ds-gray-200: #ebebeb;
+  --ds-gray-300: #e6e6e6;
+  --ds-gray-400: #eaeaea;
+  --ds-gray-500: #c9c9c9;
+  --ds-gray-600: #a8a8a8;
+  --ds-gray-700: #8f8f8f;
+  --ds-gray-800: #7d7d7d;
+  --ds-gray-900: #4d4d4d;
+  --ds-gray-1000: #171717;
+  --ds-blue-100: #f0f7ff;
+  --ds-blue-200: #eaf4ff;
+  --ds-blue-300: #e0efff;
+  --ds-blue-400: #cce7ff;
+  --ds-blue-500: #97ccff;
+  --ds-blue-600: #51aeff;
+  --ds-blue-700: #0070f7;
+  --ds-blue-800: #005edc;
+  --ds-blue-900: #0064e2;
+  --ds-blue-1000: #002453;
+  --ds-red-100: #ffeef0;
+  --ds-red-200: #ffe9ea;
+  --ds-red-300: #ffe4e5;
+  --ds-red-400: #ffd8d7;
+  --ds-red-500: #ffb5b6;
+  --ds-red-600: #ff6a6e;
+  --ds-red-700: #fc0035;
+  --ds-red-800: #e70022;
+  --ds-red-900: #d60020;
+  --ds-red-1000: #46000c;
+  --ds-amber-100: #fff6e1;
+  --ds-amber-200: #fff4d4;
+  --ds-amber-300: #fff1c8;
+  --ds-amber-400: #ffdd84;
+  --ds-amber-500: #ffc85e;
+  --ds-amber-600: #fa0;
+  --ds-amber-700: #ffb200;
+  --ds-amber-800: #f90;
+  --ds-amber-900: #a64f00;
+  --ds-amber-1000: #541c00;
+  --ds-green-100: #ecfdec;
+  --ds-green-200: #e5fce7;
+  --ds-green-300: #d3fad1;
+  --ds-green-400: #b9f5bc;
+  --ds-green-500: #82eb8d;
+  --ds-green-600: #4ce15e;
+  --ds-green-700: #28a948;
+  --ds-green-800: #279141;
+  --ds-green-900: #107d32;
+  --ds-green-1000: #00370d;
+  --ds-teal-100: #dffffb;
+  --ds-teal-200: #ddfef6;
+  --ds-teal-300: #ccf9f1;
+  --ds-teal-400: #b1f7ec;
+  --ds-teal-500: #52f0db;
+  --ds-teal-600: #00e2c4;
+  --ds-teal-700: #00a694;
+  --ds-teal-800: #008d7d;
+  --ds-teal-900: #007a6e;
+  --ds-teal-1000: #003d34;
+  --ds-purple-100: #f9f0ff;
+  --ds-purple-200: #f9f1ff;
+  --ds-purple-300: #f5e8ff;
+  --ds-purple-400: #f1d9ff;
+  --ds-purple-500: #dda9ff;
+  --ds-purple-600: #c77dff;
+  --ds-purple-700: #9f00f4;
+  --ds-purple-800: #8400cd;
+  --ds-purple-900: #7c00c9;
+  --ds-purple-1000: #2e004d;
+  --ds-pink-100: #ffeaf5;
+  --ds-pink-200: #ffeaf2;
+  --ds-pink-300: #ffe0eb;
+  --ds-pink-400: #ffd5e1;
+  --ds-pink-500: #fdb3cc;
+  --ds-pink-600: #f97ea7;
+  --ds-pink-700: #f22782;
+  --ds-pink-800: #e4106e;
+  --ds-pink-900: #c41562;
+  --ds-pink-1000: #460523;
+
+  --background: #080a0f;
+  --background-200: #0d1118;
+  --foreground: #f7fafc;
+  --card: #0e131b;
+  --card-foreground: #f7fafc;
+  --popover: #0b1017;
+  --popover-foreground: #f7fafc;
+  --primary: #ff2d3d;
+  --primary-foreground: #ffffff;
+  --secondary: #161d27;
+  --secondary-foreground: #eef4fb;
+  --muted: #141a23;
+  --muted-foreground: #9ba7b7;
+  --accent: #1b2532;
+  --accent-foreground: #ffffff;
+  --destructive: #ff3448;
+  --destructive-foreground: #ffffff;
+  --border: #243040;
+  --input: #263343;
+  --ring: #00d4ff;
+  --chart-1: #00d4ff;
+  --chart-2: #16f4a8;
+  --chart-3: #ffd166;
+  --chart-4: #ff2d3d;
+  --chart-5: #a7f3ff;
+  --radius: 0.375rem;
+  --sidebar: #0c1118;
+  --sidebar-foreground: #f7fafc;
+  --sidebar-primary: #ff2d3d;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #161d27;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #243040;
+  --sidebar-ring: #00d4ff;
+}
+
+.dark {
+  --ds-gray-100: #1a1a1a;
+  --ds-gray-200: #1f1f1f;
+  --ds-gray-300: #292929;
+  --ds-gray-400: #2e2e2e;
+  --ds-gray-500: #454545;
+  --ds-gray-600: #878787;
+  --ds-gray-700: #8f8f8f;
+  --ds-gray-800: #7d7d7d;
+  --ds-gray-900: #a0a0a0;
+  --ds-gray-1000: #ededed;
+  --ds-blue-100: #06193a;
+  --ds-blue-200: #022248;
+  --ds-blue-300: #002f62;
+  --ds-blue-400: #003771;
+  --ds-blue-500: #004287;
+  --ds-blue-600: #0090ff;
+  --ds-blue-700: #0071f6;
+  --ds-blue-800: #005fd8;
+  --ds-blue-900: #50a8ff;
+  --ds-blue-1000: #ebf6ff;
+  --ds-red-100: #330a11;
+  --ds-red-200: #440d13;
+  --ds-red-300: #5d0e17;
+  --ds-red-400: #6f101b;
+  --ds-red-500: #88151f;
+  --ds-red-600: #f32e40;
+  --ds-red-700: #f13242;
+  --ds-red-800: #e2162a;
+  --ds-red-900: #ff5e63;
+  --ds-red-1000: #ffeaed;
+  --ds-amber-100: #291800;
+  --ds-amber-200: #331b00;
+  --ds-amber-300: #4f2900;
+  --ds-amber-400: #573200;
+  --ds-amber-500: #6c4100;
+  --ds-amber-600: #e99c00;
+  --ds-amber-700: #ffb200;
+  --ds-amber-800: #f90;
+  --ds-amber-900: #f90;
+  --ds-amber-1000: #fff3d9;
+  --ds-green-100: #00250a;
+  --ds-green-200: #003110;
+  --ds-green-300: #003814;
+  --ds-green-400: #004616;
+  --ds-green-500: #00661d;
+  --ds-green-600: #009431;
+  --ds-green-700: #00ab3e;
+  --ds-green-800: #009335;
+  --ds-green-900: #00ca52;
+  --ds-green-1000: #daffe5;
+  --ds-teal-100: #00211b;
+  --ds-teal-200: #002922;
+  --ds-teal-300: #003b33;
+  --ds-teal-400: #003f35;
+  --ds-teal-500: #005f53;
+  --ds-teal-600: #009885;
+  --ds-teal-700: #00a794;
+  --ds-teal-800: #008d7d;
+  --ds-teal-900: #00c9b5;
+  --ds-teal-1000: #cefff5;
+  --ds-purple-100: #290c33;
+  --ds-purple-200: #341142;
+  --ds-purple-300: #47185e;
+  --ds-purple-400: #541a76;
+  --ds-purple-500: #642290;
+  --ds-purple-600: #9440d5;
+  --ds-purple-700: #9440d5;
+  --ds-purple-800: #7d2bba;
+  --ds-purple-900: #c472fb;
+  --ds-purple-1000: #faedff;
+  --ds-pink-100: #310d1e;
+  --ds-pink-200: #420c25;
+  --ds-pink-300: #571032;
+  --ds-pink-400: #5d0c34;
+  --ds-pink-500: #76063f;
+  --ds-pink-600: #b90056;
+  --ds-pink-700: #f12b82;
+  --ds-pink-800: #e6006e;
+  --ds-pink-900: #ff518d;
+  --ds-pink-1000: #ffeaf4;
+
+  --background: #080a0f;
+  --background-200: #0d1118;
+  --foreground: #f7fafc;
+  --card: #0e131b;
+  --card-foreground: #f7fafc;
+  --popover: #0b1017;
+  --popover-foreground: #f7fafc;
+  --primary: #ff2d3d;
+  --primary-foreground: #ffffff;
+  --secondary: #161d27;
+  --secondary-foreground: #eef4fb;
+  --muted: #141a23;
+  --muted-foreground: #9ba7b7;
+  --accent: #1b2532;
+  --accent-foreground: #ffffff;
+  --destructive: #ff3448;
+  --destructive-foreground: #ffffff;
+  --border: #243040;
+  --input: #263343;
+  --ring: #00d4ff;
+  --chart-1: #00d4ff;
+  --chart-2: #16f4a8;
+  --chart-3: #ffd166;
+  --chart-4: #ff2d3d;
+  --chart-5: #a7f3ff;
+  --sidebar: #0c1118;
+  --sidebar-foreground: #f7fafc;
+  --sidebar-primary: #ff2d3d;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #161d27;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #243040;
+  --sidebar-ring: #00d4ff;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background:
+      radial-gradient(circle at 18% 0%, rgb(0 212 255 / 0.12), transparent 28rem),
+      radial-gradient(circle at 82% 10%, rgb(255 45 61 / 0.10), transparent 26rem),
+      linear-gradient(135deg, rgb(255 255 255 / 0.025) 25%, transparent 25%) 0 0 / 18px 18px,
+      linear-gradient(225deg, rgb(255 255 255 / 0.018) 25%, transparent 25%) 0 0 / 18px 18px,
+      var(--background);
+    min-height: 100vh;
+  }
+  html {
+    @apply font-sans;
+    background: var(--background);
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--ring) 20%, transparent);
+  }
+  mark {
+    @apply rounded-[2px] bg-transparent text-inherit underline decoration-ring/60 underline-offset-2;
+  }
+  strong {
+    font-weight: 550;
+  }
+  a,
+  button,
+  input,
+  textarea,
+  [role="button"] {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+}
+
+/* TechNeekX race-control surface utilities */
+@utility bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgb(0 212 255 / 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.055) 1px, transparent 1px),
+    linear-gradient(115deg, transparent 0 42%, rgb(255 45 61 / 0.10) 42.2% 42.8%, transparent 43% 100%);
+  background-size: 56px 56px, 56px 56px, 520px 100%;
+  mask-image: radial-gradient(ellipse 95% 75% at 50% 0%, black 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 95% 75% at 50% 0%, black 35%, transparent 100%);
+}
+
+@utility bg-radial-glow {
+  background-image: radial-gradient(
+      ellipse 65% 55% at 50% -10%,
+      color-mix(in oklab, var(--ring) 22%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 45% 35% at 88% 15%,
+      color-mix(in oklab, var(--primary) 16%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--background-200) 72%, black),
+      var(--background)
+    );
+}
+
+@utility carbon-panel {
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 0.035) 25%, transparent 25%) 0 0 / 12px 12px,
+    linear-gradient(225deg, rgb(255 255 255 / 0.025) 25%, transparent 25%) 0 0 / 12px 12px,
+    linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.015)),
+    var(--card);
+}
+
+@utility telemetry-border {
+  box-shadow:
+    inset 3px 0 0 color-mix(in oklab, var(--primary) 78%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--ring) 16%, transparent);
+}
+
+@utility speed-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+@utility speed-sheen-after {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 0 38%, rgb(255 255 255 / 0.11) 45%, transparent 52% 100%);
+    translate: -120% 0;
+    transition: translate 420ms ease;
+  }
+  &:hover::after {
+    translate: 120% 0;
+  }
+}
+
+@keyframes telemetrySweep {
+  0% {
+    background-position: 0 0, 0 0, -520px 0;
+  }
+  100% {
+    background-position: 0 0, 0 0, 520px 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bg-grid-pattern {
+    animation: telemetrySweep 18s linear infinite;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ds-gray-500) transparent;
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--ds-gray-500);
+    border-radius: 9999px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
