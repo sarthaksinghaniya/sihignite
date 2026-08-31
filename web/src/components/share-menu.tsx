@@ -43,9 +43,11 @@ export function ShareMenu({ ps }: { ps: ProblemStatement }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={<Button variant="outline" size="sm">{t("trigger")}</Button>}
-      />
-      <DropdownMenuContent align="end" className="w-56">
+        className="inline-flex h-9 px-3 items-center justify-center gap-1.5 text-xs font-semibold rounded-xl border border-border/80 dark:border-white/12 bg-card/80 dark:bg-white/[0.04] text-foreground hover:bg-accent hover:text-foreground shadow-2xs backdrop-blur-md transition-all cursor-pointer"
+      >
+        {t("trigger")}
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-56 border border-border bg-popover text-popover-foreground shadow-2xl rounded-xl p-1 z-50">
         <DropdownMenuLabel>{t("label", { id: ps.ps_number })}</DropdownMenuLabel>
         <DropdownMenuItem onClick={() => copy(url, t("linkCopied"))}>
           <Link className="size-4" />

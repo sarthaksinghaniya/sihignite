@@ -90,7 +90,7 @@ export default async function LocaleLayout({
       <head>
         <GoogleAnalytics />
       </head>
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col" suppressHydrationWarning>
         <NextIntlClientProvider messages={messages}>
           <Providers>
             <CommandPaletteProvider>

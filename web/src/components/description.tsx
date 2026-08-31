@@ -62,15 +62,14 @@ export function Description({ text }: { text: string }) {
   }, [text]);
 
   return (
-    <div className="space-y-4 text-copy-16 text-foreground/90">
+    <div className="space-y-4 text-sm sm:text-base leading-relaxed text-foreground/90 dark:text-slate-300">
       {blocks.map((block, i) => {
         if (block.type === "h") {
           return (
             <h3
               key={i}
-              className="flex items-center gap-2 pt-2 text-heading-14 text-foreground"
+              className="flex items-center gap-2.5 pt-4 text-base sm:text-lg font-bold text-foreground dark:text-white border-l-2 border-primary pl-3"
             >
-              <span className="h-4 w-1 rounded-full bg-foreground/20" />
               {block.text}
             </h3>
           );
@@ -79,7 +78,7 @@ export function Description({ text }: { text: string }) {
           return (
             <ul
               key={i}
-              className="ml-5 space-y-2 list-disc marker:text-gray-400"
+              className="ml-5 space-y-2 list-disc marker:text-primary"
             >
               {block.items!.map((item, j) => (
                 <li key={j}>{renderInline(item, `${i}-${j}`)}</li>
@@ -87,7 +86,7 @@ export function Description({ text }: { text: string }) {
             </ul>
           );
         }
-        return <p key={i}>{renderInline(block.text!, `${i}`)}</p>;
+        return <p key={i} className="leading-relaxed">{renderInline(block.text!, `${i}`)}</p>;
       })}
     </div>
   );

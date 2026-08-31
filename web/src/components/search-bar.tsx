@@ -67,7 +67,7 @@ export function SearchBar() {
             }}
             onFocus={() => setOpen(true)}
             placeholder={t("searchPlaceholder")}
-            className="h-14 rounded-2xl border border-white/12 bg-white/[0.05] pl-12 pr-20 font-sans text-sm sm:text-base text-foreground placeholder:text-muted-foreground/70 shadow-[0_16px_40px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-2xl transition-all duration-300 focus-visible:border-ring/60 focus-visible:ring-4 focus-visible:ring-ring/20 focus-visible:shadow-[0_20px_50px_rgba(0,212,255,0.15)]"
+            className="h-12 sm:h-14 rounded-2xl border border-border/80 dark:border-white/12 bg-card/90 dark:bg-white/[0.05] pl-10 pr-10 sm:pl-12 sm:pr-20 font-sans text-xs sm:text-base text-foreground placeholder:text-muted-foreground shadow-md dark:shadow-[0_16px_40px_rgba(0,0,0,0.4)] backdrop-blur-2xl transition-all duration-300 focus-visible:border-ring/60 focus-visible:ring-4 focus-visible:ring-ring/20 focus-visible:shadow-[0_20px_50px_rgba(0,212,255,0.15)]"
             aria-label={t("searchAria")}
           />
         </PopoverTrigger>
@@ -77,7 +77,7 @@ export function SearchBar() {
             variant="ghost"
             size="icon-xs"
             aria-label={ts("clear")}
-            className="absolute top-1/2 right-12 size-7 -translate-y-1/2 rounded-full text-muted-foreground hover:bg-white/10 hover:text-foreground transition-colors"
+            className="absolute top-1/2 right-12 size-7 -translate-y-1/2 rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
             onClick={() => {
               setQuery("");
               setOpen(false);
@@ -86,7 +86,7 @@ export function SearchBar() {
             <Cross className="size-3.5" />
           </Button>
         )}
-        <Kbd className="pointer-events-none absolute top-1/2 right-4 hidden size-6 -translate-y-1/2 items-center justify-center rounded-lg border border-white/10 bg-white/10 font-mono text-[11px] text-muted-foreground shadow-2xs sm:flex">
+        <Kbd className="pointer-events-none absolute top-1/2 right-4 hidden size-6 -translate-y-1/2 items-center justify-center rounded-lg border border-border dark:border-white/10 bg-muted dark:bg-white/10 font-mono text-[11px] text-foreground shadow-2xs sm:flex">
           ⏎
         </Kbd>
       </form>
@@ -97,7 +97,7 @@ export function SearchBar() {
         sideOffset={8}
         initialFocus={false}
         finalFocus={false}
-        className="w-(--anchor-width) max-w-2xl rounded-2xl border border-white/12 bg-card/92 p-2 shadow-[0_24px_60px_rgba(0,0,0,0.6)] backdrop-blur-2xl"
+        className="w-(--anchor-width) max-w-2xl rounded-2xl border border-border/80 dark:border-white/12 bg-popover text-popover-foreground p-2 shadow-2xl backdrop-blur-2xl z-50"
       >
         {results.length > 0 && (
           <div className="space-y-1">

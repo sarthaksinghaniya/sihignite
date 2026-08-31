@@ -30,13 +30,13 @@ export function ShortlistButton({
             variant={active ? "secondary" : variant}
             size={size}
             className={cn(
-              "shrink-0 p-0 shadow-2xs transition-all duration-150",
+              "shrink-0 transition-all duration-150 rounded-xl",
               size === "icon"
-                ? "size-7 rounded-lg border border-border/60"
-                : "gap-1.5 text-label-12",
+                ? "size-8 p-0 border border-border/80 dark:border-white/12 bg-card/80 dark:bg-white/[0.04]"
+                : "h-9 px-3 gap-1.5 text-xs font-semibold border border-border/80 dark:border-white/12 bg-card/80 dark:bg-white/[0.04]",
               active
-                ? "border-primary/40 bg-primary/15 text-primary hover:bg-primary/25"
-                : "border-border/60 bg-muted/30 text-muted-foreground hover:bg-muted/70 hover:text-foreground",
+                ? "border-amber-400/50 bg-amber-400/15 text-amber-500 font-bold hover:bg-amber-400/25"
+                : "text-foreground hover:bg-accent hover:text-foreground",
             )}
             aria-label={active ? t("remove") : t("add")}
             aria-pressed={active}

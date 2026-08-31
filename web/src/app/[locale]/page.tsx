@@ -88,45 +88,33 @@ export default async function HomePage({
         }}
       />
 
-      <section className="relative overflow-hidden border-b border-white/10 bg-radial-glow py-16 sm:py-24">
-        {/* Background Grid & F1 Speed Telemetry Lines */}
+      <section className="relative flex min-h-[calc(100vh-3.5rem)] sm:min-h-[calc(100vh-4rem)] flex-col items-center justify-center overflow-hidden border-b border-border/80 bg-radial-glow py-8 sm:py-16">
+        {/* Background Grid & Speed Telemetry Lines */}
         <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />
         <div className="pointer-events-none absolute left-0 top-12 hidden h-px w-1/3 bg-gradient-to-r from-primary/80 via-primary/30 to-transparent lg:block" />
         <div className="pointer-events-none absolute right-0 top-24 hidden h-px w-1/4 bg-gradient-to-l from-ring/70 via-ring/20 to-transparent lg:block" />
-        <div className="pointer-events-none absolute -right-20 bottom-6 hidden h-48 w-[420px] -skew-x-12 border-y border-white/5 bg-gradient-to-r from-transparent via-primary/[0.04] to-transparent lg:block" />
+        <div className="pointer-events-none absolute -right-20 bottom-6 hidden h-48 w-[420px] -skew-x-12 border-y border-border/40 dark:border-white/5 bg-gradient-to-r from-transparent via-primary/[0.04] to-transparent lg:block" />
 
-        <div className="relative mx-auto flex max-w-5xl flex-col items-center gap-7 px-4 text-center sm:px-6">
-          {/* Top F1 Race Control & TechNeekX Badge */}
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary shadow-[0_0_20px_rgba(255,45,61,0.2)] backdrop-blur-xl">
-              <span className="size-1.5 rounded-full bg-primary animate-ping" />
-              <span className="font-mono text-[10px] font-bold tracking-[0.16em]">TECHNEEKX // F1 RACE CONTROL</span>
-            </div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-ring/30 bg-ring/10 px-3.5 py-1 text-xs font-semibold text-ring shadow-[0_0_20px_rgba(0,212,255,0.18)] backdrop-blur-xl">
-              <span className="size-1.5 rounded-full bg-ring" />
-              <span className="font-mono text-[10px] font-bold tracking-[0.16em]">LIVE TELEMETRY</span>
-            </div>
-          </div>
-
+        <div className="relative mx-auto my-auto flex w-full max-w-5xl flex-col items-center justify-center gap-5 sm:gap-6 px-4 text-center sm:px-6">
           {/* Release & Verification Capsule */}
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-1.5 text-xs font-medium text-muted-foreground shadow-[0_8px_32px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-2xl transition-all hover:border-white/20">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
+          <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-border/80 dark:border-white/12 bg-card/90 dark:bg-white/[0.04] px-3.5 py-1 sm:px-4 sm:py-1.5 text-[11px] sm:text-xs font-medium text-muted-foreground shadow-md backdrop-blur-2xl transition-all hover:border-border dark:hover:border-white/20">
+            <span className="relative flex size-2 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+              <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
             </span>
-            <span className="font-semibold text-foreground tracking-tight">
+            <span className="font-semibold text-foreground tracking-tight whitespace-nowrap">
               {t("hero.badgeLive")}
             </span>
-            <span className="text-white/20">•</span>
-            <span className="text-muted-foreground">{t("hero.badgeAll")}</span>
+            <span className="text-muted-foreground/40">•</span>
+            <span className="text-muted-foreground whitespace-nowrap">{t("hero.badgeAll")}</span>
           </div>
 
-          {/* Headline with Apple-grade Typography */}
-          <div className="space-y-4 max-w-3xl">
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-balance bg-gradient-to-b from-white via-slate-100 to-slate-400 bg-clip-text text-transparent drop-shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+          {/* Headline with Theme-Aware Typography */}
+          <div className="space-y-3 max-w-3xl">
+            <h1 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-balance text-foreground leading-[1.15]">
               {t("hero.title")}
             </h1>
-            <p className="mx-auto max-w-2xl text-base sm:text-lg text-muted-foreground/90 font-normal leading-relaxed">
+            <p className="mx-auto max-w-2xl text-xs sm:text-base md:text-lg text-muted-foreground font-normal leading-relaxed px-1">
               {t("hero.subtitle", {
                 total: stats.total,
                 software: stats.software,
@@ -138,38 +126,40 @@ export default async function HomePage({
           {/* SearchBar */}
           <Suspense
             fallback={
-              <div className="flex h-14 w-full max-w-2xl items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl">
+              <div className="flex h-14 w-full max-w-2xl items-center justify-center rounded-2xl border border-border bg-card backdrop-blur-xl">
                 <Spinner className="size-4 text-muted-foreground" />
               </div>
             }
           >
-            <SearchBar />
+            <div className="w-full max-w-2xl px-0 sm:px-0">
+              <SearchBar />
+            </div>
           </Suspense>
 
-          {/* Interactive Metric HUD Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1 text-xs">
-            <div className="group inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 font-medium text-muted-foreground shadow-[0_4px_20px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08] hover:text-foreground">
-              <Box className="size-3.5 text-muted-foreground group-hover:text-foreground transition-colors" />
+          {/* High-Contrast Interactive Metric HUD Pills */}
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-2.5 pt-1 text-[11px] sm:text-xs w-full max-w-sm sm:max-w-none px-0 sm:px-0">
+            <div className="group inline-flex items-center justify-center gap-2 rounded-xl border border-border/80 dark:border-slate-700/60 bg-card/90 dark:bg-slate-800/40 px-3 py-2 sm:px-3.5 font-medium shadow-md backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-border">
+              <Box className="size-3.5 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" />
               <span className="font-mono font-bold text-foreground">{stats.total}</span>
-              <span className="text-muted-foreground/90">{t("hero.pillTotal")}</span>
+              <span className="text-muted-foreground font-medium">{t("hero.pillTotal")}</span>
             </div>
 
-            <div className="group inline-flex items-center gap-2 rounded-xl border border-ring/25 bg-ring/[0.06] px-3.5 py-2 font-medium text-ring shadow-[0_4px_20px_rgba(0,212,255,0.08),inset_0_1px_0_rgba(0,212,255,0.15)] backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-ring/50 hover:bg-ring/[0.12] hover:shadow-[0_6px_24px_rgba(0,212,255,0.18)]">
-              <CodeBracket className="size-3.5 text-ring" />
-              <span className="font-mono font-bold text-foreground">{stats.software}</span>
-              <span>{t("hero.pillSoftware")}</span>
+            <div className="group inline-flex items-center justify-center gap-2 rounded-xl border border-sky-500/40 bg-sky-500/10 px-3 py-2 sm:px-3.5 font-medium text-sky-600 dark:text-[#00d4ff] shadow-2xs backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-500/70 hover:bg-sky-500/20">
+              <CodeBracket className="size-3.5 shrink-0 text-sky-600 dark:text-[#00d4ff]" />
+              <span className="font-mono font-bold text-sky-600 dark:text-white">{stats.software}</span>
+              <span className="font-semibold text-sky-600 dark:text-[#00d4ff]">{t("hero.pillSoftware")}</span>
             </div>
 
-            <div className="group inline-flex items-center gap-2 rounded-xl border border-amber-400/25 bg-amber-400/[0.06] px-3.5 py-2 font-medium text-amber-300 shadow-[0_4px_20px_rgba(251,191,36,0.08),inset_0_1px_0_rgba(251,191,36,0.15)] backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-400/50 hover:bg-amber-400/[0.12] hover:shadow-[0_6px_24px_rgba(251,191,36,0.18)]">
-              <Router className="size-3.5 text-amber-300" />
-              <span className="font-mono font-bold text-foreground">{stats.hardware}</span>
-              <span>{t("hero.pillHardware")}</span>
+            <div className="group inline-flex items-center justify-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 sm:px-3.5 font-medium text-amber-600 dark:text-[#ffb800] shadow-2xs backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-500/70 hover:bg-amber-500/20">
+              <Router className="size-3.5 shrink-0 text-amber-600 dark:text-[#ffb800]" />
+              <span className="font-mono font-bold text-amber-600 dark:text-white">{stats.hardware}</span>
+              <span className="font-semibold text-amber-600 dark:text-[#ffb800]">{t("hero.pillHardware")}</span>
             </div>
 
-            <div className="group inline-flex items-center gap-2 rounded-xl border border-primary/25 bg-primary/[0.06] px-3.5 py-2 font-medium text-primary shadow-[0_4px_20px_rgba(255,45,61,0.08),inset_0_1px_0_rgba(255,45,61,0.15)] backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-primary/[0.12] hover:shadow-[0_6px_24px_rgba(255,45,61,0.2)]">
-              <Globe className="size-3.5 text-primary" />
-              <span className="font-mono font-bold text-foreground">{stats.orgs.length}</span>
-              <span>{t("hero.pillOrgs")}</span>
+            <div className="group inline-flex items-center justify-center gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-2 sm:px-3.5 font-medium text-primary shadow-2xs backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-rose-500/70 hover:bg-rose-500/20">
+              <Globe className="size-3.5 shrink-0 text-primary" />
+              <span className="font-mono font-bold text-primary dark:text-white">{stats.orgs.length}</span>
+              <span className="font-semibold text-primary">{t("hero.pillOrgs")}</span>
             </div>
           </div>
         </div>

@@ -21,20 +21,20 @@ export function DeadlineCountdown({ ps }: { ps: ProblemStatement }) {
   const days = daysUntil(date);
   let label = t("dueToday");
   let colorStyle =
-    "border-green-800 bg-green-700/10 text-green-900 dark:border-green-500 dark:bg-green-600/15 dark:text-green-500";
+    "border-emerald-500/40 bg-emerald-500/10 text-emerald-400 font-bold shadow-[0_0_12px_rgba(52,211,153,0.2)]";
   if (days > 0) {
     label = days === 1 ? t("dueTomorrow") : t("dueIn", { days });
     if (days <= 15) {
       colorStyle =
-        "border-red-800 bg-red-700/10 text-red-900 dark:border-red-500 dark:bg-red-600/15 dark:text-red-500";
+        "border-rose-500/40 bg-rose-500/10 text-rose-400 font-bold shadow-[0_0_12px_rgba(244,63,94,0.2)]";
     } else if (days <= 45) {
       colorStyle =
-        "border-amber-900 bg-amber-700/10 text-amber-900 dark:border-amber-500 dark:bg-amber-600/15 dark:text-amber-500";
+        "border-[#ffb800]/40 bg-[#ffb800]/10 text-[#ffb800] font-bold shadow-[0_0_12px_rgba(255,184,0,0.2)]";
     }
   } else if (days < 0) {
     label = t("passed");
     colorStyle =
-      "border-gray-700 bg-gray-200/60 text-gray-900 dark:border-gray-600 dark:bg-gray-300/30 dark:text-gray-900";
+      "border-slate-700/60 bg-slate-800/50 text-slate-300 font-bold";
   }
 
   return (

@@ -36,8 +36,10 @@ export function NotesDialog({ psNumber, title }: { psNumber: string; title: stri
   return (
     <Dialog open={open} onOpenChange={openDialog}>
       <DialogTrigger
-        render={<Button variant="outline" size="sm">{t("save")}</Button>}
-      />
+        className="inline-flex h-9 px-3 items-center justify-center gap-1.5 text-xs font-semibold rounded-xl border border-border/80 dark:border-white/12 bg-card/80 dark:bg-white/[0.04] text-foreground hover:bg-accent hover:text-foreground shadow-2xs backdrop-blur-md transition-all cursor-pointer"
+      >
+        {t("save")}
+      </DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{t("title", { id: psNumber })}</DialogTitle>

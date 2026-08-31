@@ -153,27 +153,27 @@ export default async function PsPage({ params }: Props) {
       </Breadcrumb>
 
       {/* Title & Header Section */}
-      <div className="relative flex flex-wrap items-start justify-between gap-4 overflow-hidden border-b border-border/70 py-6">
+      <div className="relative flex flex-col md:flex-row md:items-start justify-between gap-6 overflow-hidden border-b border-border/70 py-6 sm:py-8">
         <div className="pointer-events-none absolute right-0 top-0 hidden h-px w-1/3 bg-gradient-to-l from-ring/50 to-transparent md:block" />
-        <div className="max-w-3xl space-y-3">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center rounded-md border border-primary/45 bg-primary/10 px-2.5 py-0.5 font-mono text-xs font-bold text-foreground">
+        <div className="max-w-4xl space-y-4">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center rounded-lg border border-primary/50 bg-primary/20 px-2.5 py-0.5 font-mono text-xs font-bold text-primary dark:text-white shadow-[0_0_12px_rgba(255,45,61,0.25)]">
               {ps.ps_number}
             </span>
             <DeadlineCountdown ps={ps} />
           </div>
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
             TECHNEEKX // PROBLEM TELEMETRY
           </p>
-          <h1 className="text-heading-32 sm:text-heading-40 text-foreground">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground leading-[1.2]">
             {ps.title}
           </h1>
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <span
               className={
                 ps.category === "Software"
-                  ? "inline-flex items-center rounded-md border border-ring/35 bg-ring/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ring"
-                  : "inline-flex items-center rounded-md border border-amber-400/35 bg-amber-400/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-amber-300"
+                  ? "inline-flex items-center rounded-lg border border-sky-500/40 bg-sky-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-sky-600 dark:text-ring"
+                  : "inline-flex items-center rounded-lg border border-[#ffb800]/40 bg-[#ffb800]/10 px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#ffb800]"
               }
             >
               {ps.category}
@@ -186,16 +186,16 @@ export default async function PsPage({ params }: Props) {
             >
               <Badge
                 variant="secondary"
-                className="gap-1 font-normal text-xs transition-colors hover:bg-accent hover:text-accent-foreground"
+                className="gap-1 font-medium text-xs rounded-lg border border-border/80 dark:border-white/15 bg-muted/60 dark:bg-white/[0.06] text-foreground dark:text-slate-200 transition-colors hover:border-ring/40"
               >
-                <Flag className="size-3 text-muted-foreground" />
+                <Flag className="size-3 text-muted-foreground shrink-0" />
                 {ps.theme}
               </Badge>
             </Link>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-2 shrink-0 pt-2 md:pt-0">
           <ShortlistButton psNumber={ps.ps_number} variant="outline" size="sm" />
           <CopyPsButton ps={ps} />
           <ShareWhatsAppButton
@@ -207,16 +207,16 @@ export default async function PsPage({ params }: Props) {
         </div>
       </div>
 
-      <div className="grid gap-6 pt-6 lg:grid-cols-[280px_1fr]">
+      <div className="grid gap-6 pt-6 lg:grid-cols-[300px_1fr]">
         <div className="space-y-6">
-          <Card className="border-border/80 bg-card telemetry-border">
+          <Card className="rounded-2xl border border-border/80 dark:border-white/12 bg-card/90 dark:bg-white/[0.03] backdrop-blur-2xl shadow-lg">
             <CardContent className="space-y-4 p-5">
-              <h2 className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">
+              <h2 className="font-mono text-[10px] uppercase tracking-[0.18em] text-primary font-bold">
                 {t("detail.metadata")}
               </h2>
               {meta.map((m) => (
                 <div key={m.key} className="space-y-0.5">
-                  <p className="font-mono text-label-12 text-muted-foreground uppercase tracking-wider">
+                  <p className="font-mono text-[11px] text-muted-foreground uppercase tracking-wider font-semibold">
                     {t(`detail.${m.key}`)}
                   </p>
                   {m.key === "labelOrg" ? (
@@ -225,23 +225,23 @@ export default async function PsPage({ params }: Props) {
                         href: `/orgs/${orgSlugs[ps.org]}`,
                         locale,
                       })}
-                      className="text-label-14 font-semibold text-foreground leading-snug transition-colors hover:text-blue-700 dark:hover:text-blue-600"
+                      className="text-sm font-semibold text-foreground leading-snug transition-colors hover:text-primary dark:hover:text-ring"
                     >
                       {m.value}
                     </Link>
                   ) : (
-                    <p className="text-label-14 font-semibold text-foreground leading-snug">
+                    <p className="text-sm font-semibold text-foreground leading-snug">
                       {m.value || t("detail.noData")}
                     </p>
                   )}
                 </div>
               ))}
-              <Separator className="bg-border/60" />
+              <Separator className="bg-border/60 dark:bg-white/10" />
               <div className="space-y-2">
                 <Button
                   variant="outline"
                   size="sm"
-                  className="w-full justify-start gap-2 rounded-md border-border/80 text-label-12 text-muted-foreground hover:text-foreground"
+                  className="w-full justify-start gap-2 rounded-xl border-border/80 dark:border-white/12 bg-background/80 dark:bg-white/[0.04] text-xs font-semibold text-foreground hover:bg-muted"
                   nativeButton={false}
                   render={
                     <a
@@ -258,7 +258,7 @@ export default async function PsPage({ params }: Props) {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="w-full justify-start gap-2 rounded-lg border-green-600/30 bg-green-600/10 text-label-12 font-medium text-green-700 dark:text-green-500 hover:bg-green-600/20"
+                    className="w-full justify-start gap-2 rounded-xl border-emerald-500/40 bg-emerald-500/10 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20"
                     nativeButton={false}
                     render={
                       <a
@@ -268,7 +268,7 @@ export default async function PsPage({ params }: Props) {
                       />
                     }
                   >
-                    <Database className="size-3.5 text-green-700 dark:text-green-500" />
+                    <Database className="size-3.5 text-emerald-600 dark:text-emerald-400" />
                     {t("detail.viewDataset")}
                   </Button>
                 )}
@@ -282,15 +282,15 @@ export default async function PsPage({ params }: Props) {
           </Card>
 
           {(prev || next) && (
-            <Card className="border-border/80 bg-card">
+            <Card className="rounded-2xl border border-border/80 dark:border-white/12 bg-card/90 dark:bg-white/[0.03] backdrop-blur-2xl shadow-lg">
               <CardContent className="space-y-3 p-4">
-                <h2 className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">
+                <h2 className="font-mono text-[10px] uppercase tracking-[0.18em] text-primary font-bold">
                   {t("detail.quickNav")}
                 </h2>
                 <div className="grid grid-cols-2 gap-2">
                   {prev ? (
                     <Link href={getPathname({ href: `/ps/${prev.ps_number}`, locale })}>
-                      <Button variant="ghost" size="sm" className="h-auto w-full flex-col items-start gap-0.5 rounded-lg px-2.5 py-2">
+                      <Button variant="ghost" size="sm" className="h-auto w-full flex-col items-start gap-0.5 rounded-xl px-2.5 py-2 hover:bg-muted">
                         <span className="flex items-center gap-1 font-mono text-[10px] text-muted-foreground">
                           <ChevronLeft className="size-3" /> {t("detail.prev")}
                         </span>
@@ -302,7 +302,7 @@ export default async function PsPage({ params }: Props) {
                   )}
                   {next ? (
                     <Link href={getPathname({ href: `/ps/${next.ps_number}`, locale })}>
-                      <Button variant="ghost" size="sm" className="h-auto w-full flex-col items-end gap-0.5 rounded-lg px-2.5 py-2">
+                      <Button variant="ghost" size="sm" className="h-auto w-full flex-col items-end gap-0.5 rounded-xl px-2.5 py-2 hover:bg-muted">
                         <span className="flex items-center gap-1 font-mono text-[10px] text-muted-foreground">
                           {t("detail.next")} <ChevronRight className="size-3" />
                         </span>
@@ -319,9 +319,9 @@ export default async function PsPage({ params }: Props) {
         </div>
 
         <div className="min-w-0 space-y-6">
-          <Card className="border-border/80 bg-card">
-            <CardContent className="p-6">
-              <h2 className="mb-4 font-mono text-label-12 font-semibold uppercase tracking-wider text-foreground">
+          <Card className="rounded-2xl border border-border/80 dark:border-white/12 bg-card/90 dark:bg-white/[0.03] backdrop-blur-2xl shadow-lg">
+            <CardContent className="p-6 sm:p-8">
+              <h2 className="mb-6 border-b border-border/60 dark:border-white/10 pb-3 font-mono text-xs font-bold uppercase tracking-[0.18em] text-primary">
                 {t("detail.description")}
               </h2>
               <Description text={ps.description} />
@@ -330,7 +330,7 @@ export default async function PsPage({ params }: Props) {
 
           {similar.length > 0 && (
             <div className="space-y-4 pt-4">
-              <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-foreground flex items-center justify-between">
+              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-foreground flex items-center justify-between">
                 <span>{t("detail.similarTitle")}</span>
                 <span className="font-sans text-xs font-normal text-muted-foreground">
                   {t("detail.similarSub")}

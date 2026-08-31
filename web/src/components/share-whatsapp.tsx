@@ -25,7 +25,12 @@ export function ShareWhatsAppButton({
       type="button"
       variant="outline"
       size={size === "icon" ? "icon" : "sm"}
-      className={cn(size === "sm" && "gap-1.5 text-label-12", className)}
+      className={cn(
+        size === "icon"
+          ? "size-8 p-0 border border-border/80 dark:border-white/12 bg-card/80 dark:bg-white/[0.04]"
+          : "h-9 px-3 gap-1.5 text-xs font-semibold border border-border/80 dark:border-white/12 bg-card/80 dark:bg-white/[0.04] text-foreground hover:bg-accent hover:text-foreground rounded-xl",
+        className,
+      )}
       render={
         <a
           href={waUrl(text)}

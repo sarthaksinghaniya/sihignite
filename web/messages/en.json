@@ -16,7 +16,7 @@
     "themeToggle": "Toggle theme"
   },
   "hero": {
-    "badgeLive": "SIH 2026 Official Database",
+    "badgeLive": "SIH 2026",
     "badgeAll": "All 226 Statements",
     "title": "Smart India Hackathon 2026 Problem Statements",
     "subtitle": "Explore, filter, search and shortlist all {total} problem statements - {software} software and {hardware} hardware challenges - with fast keyboard search and instant insights.",
@@ -143,8 +143,9 @@
     "allStatements": "All statements",
     "themes": "Themes",
     "orgs": "Organizations",
+    "about": "About",
     "disclaimer": "Unofficial community archive - not affiliated with Smart India Hackathon or the Government of India.",
-    "madeBy": "Made by <author>sarthaksinghaniya</author> with love"
+    "madeBy": "Made by <author>techneekx</author> with love"
   },
   "notFound": {
     "title": "Problem statement not found",
